@@ -43,16 +43,15 @@ configinc = include_directories('.')
 glib_dep      = dependency('glib-2.0',           version : '>=2.44.0', required : true)
 gst_dep       = dependency('gstreamer-1.0',      version : '>=1.8.1', required : true)
 gst_base_dep  = dependency('gstreamer-base-1.0', version : '>=1.0.0', required : true)
-xmllib_dep    = dependency('libxml-2.0',         version : '>=1.0.0', required : true)
 gio_dep       = dependency('gio-2.0',            version : '>=1.0.0', required : true)
 gst_check_dep = dependency('gstreamer-check-1.0',version : '>=1.0.5', required : false)
 gvc_dep       = dependency('libgvc',             version : '>=2.38', required : get_option('enable-plotting'))
 
 ## Dependencies
 # Define gst shark lib main dependencies
-gst_shark_deps = [glib_dep, xmllib_dep, gst_dep, gio_dep, gvc_dep]
+gst_shark_deps = [glib_dep, gst_dep, gio_dep, gvc_dep]
 # Define gst shark tracer main dependencies
-gst_shark_tracers_deps = [glib_dep, xmllib_dep, gst_dep, gvc_dep]
+gst_shark_tracers_deps = [glib_dep, gst_dep, gvc_dep]
 # Define test main dependencies
 test_gst_shark_deps = [gst_base_dep, gst_check_dep, gst_dep, glib_dep]
 
